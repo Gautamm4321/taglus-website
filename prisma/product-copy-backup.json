@@ -12,20 +12,20 @@
     "testingNote": "Tested by an NABL accredited laboratory complying with ISO/IEC 17025 Laboratory Management System.",
     "features": [
       {
-        "title": "ULTRA-TRANSPARENT SHEETS",
-        "description": "Light transmission of 91% as per ASTM D 1003 for high cosmetic clarity."
+        "description": "Light transmission of 91% as per ASTM D 1003 for high cosmetic clarity.",
+        "title": "ULTRA-TRANSPARENT SHEETS"
       },
       {
-        "title": "BEST-IN-CLASS MECHANICAL PROPERTIES",
-        "description": "High tensile modulus and balanced flexural strength preventing crack formation."
+        "description": "High tensile modulus and balanced flexural strength preventing crack formation.",
+        "title": "BEST-IN-CLASS MECHANICAL PROPERTIES"
       },
       {
-        "title": "PREDICTABLE TOOTH MOVEMENT",
-        "description": "Delivers gentle yet consistent sustained force vectors over treatment duration."
+        "description": "Delivers gentle yet consistent sustained force vectors over treatment duration.",
+        "title": "PREDICTABLE TOOTH MOVEMENT"
       },
       {
-        "title": "DUAL PROTECTIVE MASKING",
-        "description": "Ultra-thin peel-away masking on both sides prevents contamination prior to thermoforming."
+        "description": "Ultra-thin peel-away masking on both sides prevents contamination prior to thermoforming.",
+        "title": "DUAL PROTECTIVE MASKING"
       }
     ],
     "propertiesList": [
@@ -47,19 +47,19 @@
       }
     ],
     "sizes": {
-      "thicknesses": [
-        "0.5 mm",
-        "0.762 mm",
-        "1.02 mm",
-        "1.5 mm",
-        "2.0 mm"
-      ],
       "roundDimensions": [
         "120 mm",
         "125 mm"
       ],
       "squareDimensions": [
         "125 mm x 125 mm"
+      ],
+      "thicknesses": [
+        "0.5 mm",
+        "0.762 mm",
+        "1.02 mm",
+        "1.5 mm",
+        "2.0 mm"
       ]
     },
     "faqs": [
@@ -77,12 +77,12 @@
     "metaTitle": null,
     "metaDescription": null,
     "published": true,
-    "menuGroup": "ALIGNER",
-    "menuTitle": "Taglus Premium",
-    "menuDescription": "High-clarity PET-G",
-    "sortOrder": 20,
-    "createdAt": "2026-10-10T06:03:35.306Z",
-    "updatedAt": "2026-10-16T12:06:14.692Z"
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:18.223Z",
+    "updatedAt": "2026-12-14T06:36:07.672Z"
   },
   {
     "id": 2,
@@ -97,20 +97,20 @@
     "testingNote": "The test was performed by an NABL accredited laboratory complying with ISO/IEC 17025 Laboratory Management System.",
     "features": [
       {
-        "title": "HIGHLY FLEXIBLE",
-        "description": "Unique polymer formulation results in higher toughness yet significantly more flexibility for patient comfort."
+        "description": "Unique polymer formulation results in higher toughness yet significantly more flexibility for patient comfort.",
+        "title": "HIGHLY FLEXIBLE"
       },
       {
-        "title": "COMFORTABLE AND DURABLE",
-        "description": "High value of elongation at break dramatically reduces the risk of aligner cracks and premature clinical failure."
+        "description": "High value of elongation at break dramatically reduces the risk of aligner cracks and premature clinical failure.",
+        "title": "COMFORTABLE AND DURABLE"
       },
       {
-        "title": "SUSTAINED KINETIC FORCES",
-        "description": "Delivers sustained orthodontic forces over treatment periods without rapid relaxation degradation."
+        "description": "Delivers sustained orthodontic forces over treatment periods without rapid relaxation degradation.",
+        "title": "SUSTAINED KINETIC FORCES"
       },
       {
-        "title": "EXCELLENT ADAPTATION",
-        "description": "Precise thermoforming adaptation into interproximal dental areas without thinning excessively."
+        "description": "Precise thermoforming adaptation into interproximal dental areas without thinning excessively.",
+        "title": "EXCELLENT ADAPTATION"
       }
     ],
     "propertiesList": [
@@ -128,17 +128,17 @@
       }
     ],
     "sizes": {
-      "thicknesses": [
-        "0.45 mm",
-        "0.76 mm",
-        "1.02 mm"
-      ],
       "roundDimensions": [
         "120 mm",
         "125 mm"
       ],
       "squareDimensions": [
         "125 mm x 125 mm"
+      ],
+      "thicknesses": [
+        "0.45 mm",
+        "0.76 mm",
+        "1.02 mm"
       ]
     },
     "faqs": [
@@ -156,12 +156,110 @@
     "metaTitle": null,
     "metaDescription": null,
     "published": true,
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:19.217Z",
+    "updatedAt": "2026-12-14T06:35:35.861Z"
+  },
+  {
+    "id": 9,
+    "slug": "taglus-ultra",
+    "name": "TAGLUS® ULTRA",
+    "template": "SHEET",
+    "category": "HIGH-FORCE ALIGNER SHEET",
+    "tagline": "More force. More control. More movement.",
+    "overview": "A high-force aligner sheet engineered for demanding orthodontic cases and accelerated treatment timelines. Some cases need more: moderate to severe crowding, significant rotations and challenging bite corrections require a material that delivers higher, sustained orthodontic forces without sacrificing clarity or comfort. Available for sale only in Asia Pacific, Europe and South America.",
+    "imagePath": "/products/ultra.jpg",
+    "propertiesIntro": "A high-force aligner sheet for demanding orthodontic cases: higher, sustained forces with high optical clarity and precise thermoforming adaptation.",
+    "testingNote": "",
+    "features": [
+      {
+        "description": "Formulated to generate stronger initial forces than standard aligner materials, delivering more tooth movement per step for demanding cases.",
+        "title": "High Force Delivery"
+      },
+      {
+        "description": "Maintains high optical clarity throughout the wear cycle while delivering higher orthodontic forces.",
+        "title": "Superior Clarity"
+      },
+      {
+        "description": "Excellent adaptation during thermoforming, including tight interproximal spaces and complex posterior anatomy.",
+        "title": "Precision Fit"
+      },
+      {
+        "description": "CE & TGA certified. BPA free and suitable for intraoral use throughout the treatment.",
+        "title": "Biocompatible & Certified"
+      }
+    ],
+    "propertiesList": [
+      {
+        "label": "Material Type",
+        "value": "High-force aligner sheet"
+      },
+      {
+        "label": "Thickness",
+        "value": "0.762 mm · 1.0 mm"
+      },
+      {
+        "label": "Optical Clarity",
+        "value": "High, throughout the wear cycle"
+      },
+      {
+        "label": "Certification",
+        "value": "CE & TGA"
+      },
+      {
+        "label": "BPA",
+        "value": "BPA-free"
+      },
+      {
+        "label": "Availability",
+        "value": "Asia Pacific, Europe & South America"
+      }
+    ],
+    "sizes": {
+      "roundDimensions": [],
+      "squareDimensions": [],
+      "thicknesses": [
+        "0.762 mm",
+        "1.0 mm"
+      ]
+    },
+    "faqs": [
+      {
+        "answer": "Both are high-performance aligner materials, but they serve different clinical needs. PU Flex is optimised for flexibility, patient comfort, and sustained gentle force across all cases. Ultra is formulated for higher force output, making it the choice for complex cases requiring more aggressive tooth movement per step.",
+        "question": "How does Ultra differ from PU Flex?"
+      },
+      {
+        "answer": "Yes. Taglus Ultra is compatible with most commercially available thermoforming units. Contact us or download the compatibility guide for specific working codes.",
+        "question": "Is it compatible with standard thermoforming machines?"
+      }
+    ],
+    "audience": [
+      {
+        "description": "Orthodontists managing complex cases: severe crowding, significant rotations or difficult bite corrections.",
+        "title": "Orthodontists"
+      },
+      {
+        "description": "Clinicians running accelerated aligner protocols who need higher per-step force.",
+        "title": "Clinicians"
+      },
+      {
+        "description": "Labs producing aligners for enterprise aligner companies with demanding clinical specifications.",
+        "title": "Dental Labs"
+      }
+    ],
+    "extra": null,
+    "metaTitle": "Taglus Ultra | Taglus",
+    "metaDescription": "Taglus Ultra: a high-force aligner sheet for complex orthodontic cases, with high clarity and precise thermoforming fit.",
+    "published": true,
     "menuGroup": "ALIGNER",
-    "menuTitle": "Taglus PU Flex",
-    "menuDescription": "Polyurethane for demanding cases",
-    "sortOrder": 10,
-    "createdAt": "2026-10-10T06:03:36.248Z",
-    "updatedAt": "2026-10-16T05:59:47.069Z"
+    "menuTitle": "Taglus Ultra",
+    "menuDescription": "High-force aligner sheet",
+    "sortOrder": 30,
+    "createdAt": "2026-12-14T06:37:12.574Z",
+    "updatedAt": "2026-12-14T06:37:28.907Z"
   },
   {
     "id": 3,
@@ -176,20 +274,20 @@
     "testingNote": "Tested by an NABL accredited laboratory complying with ISO/IEC 17025 Laboratory Management System.",
     "features": [
       {
-        "title": "ULTRA THIN PROFILE",
-        "description": "Delivers maximum retention strength with an ultra-thin 0.80 mm profile."
+        "description": "Delivers maximum retention strength with an ultra-thin 0.80 mm profile.",
+        "title": "ULTRA THIN PROFILE"
       },
       {
-        "title": "HIGH BREAK RESISTANCE",
-        "description": "High break strength of 59 MPa prevents accidental fractures during long-term retainer wear."
+        "description": "High break strength of 59 MPa prevents accidental fractures during long-term retainer wear.",
+        "title": "HIGH BREAK RESISTANCE"
       },
       {
-        "title": "BRUXISM DEFENSE",
-        "description": "Amorphous lattice structure engineered to resist nocturnal grind wear and surface micro-cracking."
+        "description": "Amorphous lattice structure engineered to resist nocturnal grind wear and surface micro-cracking.",
+        "title": "BRUXISM DEFENSE"
       },
       {
-        "title": "DIMENSIONAL STABILITY",
-        "description": "Zero moisture absorption retention maintaining shape integrity across extended clinical retention cycles."
+        "description": "Zero moisture absorption retention maintaining shape integrity across extended clinical retention cycles.",
+        "title": "DIMENSIONAL STABILITY"
       }
     ],
     "propertiesList": [
@@ -207,16 +305,16 @@
       }
     ],
     "sizes": {
-      "thicknesses": [
-        "0.80 mm",
-        "1.00 mm"
-      ],
       "roundDimensions": [
         "120 mm",
         "125 mm"
       ],
       "squareDimensions": [
         "125 mm x 125 mm"
+      ],
+      "thicknesses": [
+        "0.80 mm",
+        "1.00 mm"
       ]
     },
     "faqs": [
@@ -234,221 +332,12 @@
     "metaTitle": null,
     "metaDescription": null,
     "published": true,
-    "menuGroup": "RETAINER",
-    "menuTitle": "Taglus TUFF",
-    "menuDescription": "Break-resistant retainer sheet",
-    "sortOrder": 10,
-    "createdAt": "2026-10-10T06:03:36.733Z",
-    "updatedAt": "2026-10-16T05:59:47.612Z"
-  },
-  {
-    "id": 4,
-    "slug": "taglus-model-resin",
-    "name": "TAGLUS 3D PRINT MODEL RESIN",
-    "template": "RESIN",
-    "category": "3D PRINTING DENTAL RESIN",
-    "tagline": "High-precision DLP/LCD 3D printing resin with smooth matte finish for dental models",
-    "overview": "Taglus Model Resin is engineered for high-precision, high-accuracy digital dental model making. Featuring high form and break stability, it offers superior resistance to abrasion, moisture, and light, making it the ideal choice for aligner, orthodontic, and crown & bridge models.",
-    "imagePath": "/taglus-model-risen-btl.png",
-    "propertiesIntro": "Formulated for open DLP, LCD, and SLA printers operating between 385nm and 405nm. Delivers crisp margins, non-brittle toughness, and optimal thermal resistance during thermoforming.",
-    "testingNote": "Benchmarked and tested for rigorous orthodontic workflows and high-speed thermoforming protocols.",
-    "features": [
-      {
-        "title": "LIQUID & LOW VISCOSITY",
-        "description": "Easy to clean with low viscosity, enabling faster tank resets and smooth resin flow."
-      },
-      {
-        "title": "ODOURLESS & SAFE",
-        "description": "No irritating fumes or volatile monomers. Safe and comfortable laboratory working environment."
-      },
-      {
-        "title": "MINIMAL SHRINKAGE",
-        "description": "Exceptional dimensional accuracy with minimal shrinkage post-curing for exact orthodontic fits."
-      },
-      {
-        "title": "HARD BUT TOUGH",
-        "description": "Not brittle. Easily withstands high thermoforming pressures, high impact forces, and drills."
-      },
-      {
-        "title": "HEAT & MOISTURE RESISTANT",
-        "description": "Maintains high structural integrity and zero deformation under aligner pressure thermoforming."
-      },
-      {
-        "title": "COST EFFECTIVE",
-        "description": "Affordable digital dental production solution designed for commercial labs and clinical workflows."
-      }
-    ],
-    "propertiesList": [
-      {
-        "label": "Hardness",
-        "value": "105 on R Scale"
-      },
-      {
-        "label": "Flexural Modulus of Elasticity",
-        "value": "10,433 KGF/CM²"
-      },
-      {
-        "label": "Tensile Strength",
-        "value": "205 KGF/CM²"
-      },
-      {
-        "label": "Viscosity",
-        "value": "300 mPa.s"
-      },
-      {
-        "label": "Technology",
-        "value": "DLP / LCD / SLA (385nm - 405nm)"
-      },
-      {
-        "label": "Volume / Net Weight",
-        "value": "1000g (1 Kg)"
-      }
-    ],
-    "sizes": {
-      "thicknesses": [
-        "Standard Viscosity"
-      ],
-      "roundDimensions": [
-        "1000g Bottle"
-      ],
-      "squareDimensions": [
-        "1 Kg Pack"
-      ]
-    },
-    "faqs": [
-      {
-        "answer": "Taglus Model Resin works seamlessly with standard open-material DLP, LCD, and SLA 3D printers operating at 385nm to 405nm wavelengths.",
-        "question": "Which 3D printers are compatible with Taglus Model Resin?"
-      },
-      {
-        "answer": "Yes, it is specially formulated with high heat and pressure resistance so models won't warp or deform during vacuum and pressure forming.",
-        "question": "Can Taglus printed models withstand aligner thermoforming?"
-      }
-    ],
-    "audience": null,
-    "extra": null,
-    "metaTitle": null,
-    "metaDescription": null,
-    "published": true,
-    "menuGroup": "PRINTING",
-    "menuTitle": "Model Resin",
-    "menuDescription": "Accurate dental models for thermoforming",
-    "sortOrder": 10,
-    "createdAt": "2026-10-13T05:40:11.734Z",
-    "updatedAt": "2026-10-16T05:59:48.504Z"
-  },
-  {
-    "id": 5,
-    "slug": "taglus-autoform-roll",
-    "name": "TAGLUS AUTOMATED THERMOFORMING MACHINE ROLL",
-    "template": "ROLL",
-    "category": "THERMOFORMING EQUIPMENT & ROLLS",
-    "tagline": "Increase production capacity while reducing material cost up to 73%",
-    "overview": "Taglus aligner and retainer rolls are engineered specifically for automated high-speed thermoforming machines. Validated by industry-leading equipment including HAMER and ALVY Systems, they deliver consistent optical clarity, zero-stress thermoforming, and precision clinical adaptation across large-scale aligner production lines.",
-    "imagePath": "/trim-1.png",
-    "propertiesIntro": "Engineered to withstand rigorous automated feed cycles and high-pressure forming without thinning or thermal stress fractures.",
-    "testingNote": "Validated and certified by HAMER and ALVY Systems for automated thermoforming operations.",
-    "features": [
-      {
-        "title": "INTERNATIONALLY CERTIFIED MATERIAL",
-        "description": "Manufactured under ISO 13485:2016 standards with global biocompatibility approvals for aligner manufacturing."
-      },
-      {
-        "title": "AVAILABLE IN PU & PETG",
-        "description": "Offered across our entire material science portfolio including Taglus PU Flex, Premium, Standard, and TUFF formulations."
-      },
-      {
-        "title": "HIGH-PRESSURE OPTIMIZATION",
-        "description": "Engineered specifically to produce uniform wall thickness and crisp margins under positive pressure forming systems."
-      },
-      {
-        "title": "UP TO 73% COST REDUCTION",
-        "description": "Continuous roll-fed automation eliminates individual sheet handling, maximizing operational yield and drastically cutting per-aligner material waste."
-      }
-    ],
-    "propertiesList": [
-      {
-        "label": "Validated Systems",
-        "value": "HAMER & ALVY Systems"
-      },
-      {
-        "label": "Thickness Options",
-        "value": "0.76 mm, 0.80 mm, 1.02 mm"
-      },
-      {
-        "label": "Material Variants",
-        "value": "PU Flex, Premium, Standard, TUFF"
-      },
-      {
-        "label": "Feed System",
-        "value": "Automated Continuous Web-Roll"
-      }
-    ],
-    "sizes": {
-      "thicknesses": [
-        "0.76 mm",
-        "0.80 mm",
-        "1.02 mm"
-      ],
-      "roundDimensions": [
-        "Continuous Web Roll"
-      ],
-      "squareDimensions": [
-        "Custom Roll Diameters"
-      ]
-    },
-    "faqs": [
-      {
-        "answer": "Taglus Automated Thermoforming Rolls are officially validated and optimized for HAMER, ALVY Systems, and other high-volume automated pressure forming equipment.",
-        "question": "Which automated thermoforming machines are compatible with Taglus rolls?"
-      },
-      {
-        "answer": "Rolls are available in Taglus PU Flex (0.76 mm & 1.02 mm), Taglus Premium (0.76 mm & 1.02 mm), Taglus Standard (0.76 mm & 1.02 mm), and Taglus TUFF (0.80 mm).",
-        "question": "What material formulations are available in roll format?"
-      }
-    ],
-    "audience": null,
-    "extra": null,
-    "metaTitle": null,
-    "metaDescription": null,
-    "published": true,
-    "menuGroup": "THERMOFORMING",
-    "menuTitle": "Taglus Autoform Roll",
-    "menuDescription": "Roll-fed forming for production volume",
-    "sortOrder": 30,
-    "createdAt": "2026-10-14T07:27:38.022Z",
-    "updatedAt": "2026-10-16T05:59:48.279Z"
-  },
-  {
-    "id": 6,
-    "slug": "taglus-orthodontic-accessories",
-    "name": "TAGLUS ORTHODONTIC ACCESSORIES & CONSUMABLES",
-    "template": "ACCESSORIES",
-    "category": "ORTHODONTIC ACCESSORIES",
-    "tagline": "Essential chairside tools, branded packaging, and dental lab accessories",
-    "overview": "A complete suite of orthodontic delivery essentials and chairside accessories: Retainer Boxes, Aligner Chewies, Removal Tools, Pillow Boxes, and Articulators.",
-    "imagePath": "/acesories-1.jpeg",
-    "propertiesIntro": "Medical-grade polymers and precision engineering for orthodontic clinics.",
-    "testingNote": "Biocompatible and clinically evaluated.",
-    "features": [],
-    "propertiesList": [],
-    "sizes": {
-      "thicknesses": [],
-      "roundDimensions": [],
-      "squareDimensions": []
-    },
-    "faqs": [],
-    "audience": null,
-    "extra": null,
-    "metaTitle": null,
-    "metaDescription": null,
-    "published": true,
     "menuGroup": null,
     "menuTitle": null,
     "menuDescription": null,
-    "sortOrder": 10,
-    "createdAt": "2026-10-14T09:01:43.681Z",
-    "updatedAt": "2026-10-16T05:59:48.775Z"
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:19.871Z",
+    "updatedAt": "2026-12-14T06:35:36.552Z"
   },
   {
     "id": 7,
@@ -463,28 +352,28 @@
     "testingNote": "Engineered and certified under medical electrical device quality regulations.",
     "features": [
       {
-        "title": "Working Temperature within 1 Second",
-        "description": "Instant heating with shortwave infrared heaters reaching optimal forming temperature within 1 second."
+        "description": "Instant heating with shortwave infrared heaters reaching optimal forming temperature within 1 second.",
+        "title": "Working Temperature within 1 Second"
       },
       {
-        "title": "4 Bar Forming Pressure",
-        "description": "Consistent 60 PSI / 4 BAR positive air pressure ensures precise margin adaptation."
+        "description": "Consistent 60 PSI / 4 BAR positive air pressure ensures precise margin adaptation.",
+        "title": "4 Bar Forming Pressure"
       },
       {
-        "title": "4.3-inch Touchscreen Display",
-        "description": "Clearly structured digital display with real-time feedback for temperature, time, and pressure."
+        "description": "Clearly structured digital display with real-time feedback for temperature, time, and pressure.",
+        "title": "4.3-inch Touchscreen Display"
       },
       {
-        "title": "Acoustically & Optically Assisted Guidance",
-        "description": "Operator guidance system ensures predictable and intuitive clinical thermoforming cycles."
+        "description": "Operator guidance system ensures predictable and intuitive clinical thermoforming cycles.",
+        "title": "Acoustically & Optically Assisted Guidance"
       },
       {
-        "title": "Peaceful Clinic Experience",
-        "description": "Quiet pneumatic mechanics minimize disturbance in dental offices and clinic labs."
+        "description": "Quiet pneumatic mechanics minimize disturbance in dental offices and clinic labs.",
+        "title": "Peaceful Clinic Experience"
       },
       {
-        "title": "Effortless Maintenance",
-        "description": "Easy-to-clean medical surfaces simplify daily maintenance and sanitation routines."
+        "description": "Easy-to-clean medical surfaces simplify daily maintenance and sanitation routines.",
+        "title": "Effortless Maintenance"
       }
     ],
     "propertiesList": [
@@ -514,13 +403,13 @@
       }
     ],
     "sizes": {
-      "thicknesses": [
-        "0.5 mm - 5.0 mm"
-      ],
       "roundDimensions": [
         "125 mm"
       ],
-      "squareDimensions": []
+      "squareDimensions": [],
+      "thicknesses": [
+        "0.5 mm - 5.0 mm"
+      ]
     },
     "faqs": [],
     "audience": null,
@@ -528,12 +417,12 @@
     "metaTitle": null,
     "metaDescription": null,
     "published": true,
-    "menuGroup": "THERMOFORMING",
-    "menuTitle": "Taglus Duoform",
-    "menuDescription": "Pressure former, sub-second heat-up",
-    "sortOrder": 10,
-    "createdAt": "2026-10-15T06:10:46.604Z",
-    "updatedAt": "2026-10-16T05:59:47.847Z"
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:22.391Z",
+    "updatedAt": "2026-12-14T06:35:39.272Z"
   },
   {
     "id": 8,
@@ -548,28 +437,28 @@
     "testingNote": "Certified under industrial medical electrical equipment standards.",
     "features": [
       {
-        "title": "Fast Heating Calibration",
-        "description": "Heating system specifically calibrated to reach optimal forming temperatures within seconds, protecting delicate polymer bonds."
+        "description": "Heating system specifically calibrated to reach optimal forming temperatures within seconds, protecting delicate polymer bonds.",
+        "title": "Fast Heating Calibration"
       },
       {
-        "title": "High Production Speed",
-        "description": "Optimized fast cycle times capable of yielding 120 to 140 thermoformed aligners per hour for commercial labs."
+        "description": "Optimized fast cycle times capable of yielding 120 to 140 thermoformed aligners per hour for commercial labs.",
+        "title": "High Production Speed"
       },
       {
-        "title": "Versatile Application Range",
-        "description": "Compatible with 0.5 mm to 5.0 mm sheet thicknesses to produce aligners, retainers, night guards, and bleaching trays."
+        "description": "Compatible with 0.5 mm to 5.0 mm sheet thicknesses to produce aligners, retainers, night guards, and bleaching trays.",
+        "title": "Versatile Application Range"
       },
       {
-        "title": "Electric Drive Forming Tables",
-        "description": "Forming tables driven by precision electric drive mechanisms under 4-5 bar maximum pressure."
+        "description": "Forming tables driven by precision electric drive mechanisms under 4-5 bar maximum pressure.",
+        "title": "Electric Drive Forming Tables"
       },
       {
-        "title": "Intuitive Operation",
-        "description": "User-friendly digital controls and clear instructions designed for operators of varying lab experience levels."
+        "description": "User-friendly digital controls and clear instructions designed for operators of varying lab experience levels.",
+        "title": "Intuitive Operation"
       },
       {
-        "title": "Effortless Maintenance",
-        "description": "Industrial smooth surfaces designed for rapid cleaning, simplified maintenance, and cleanroom hygiene."
+        "description": "Industrial smooth surfaces designed for rapid cleaning, simplified maintenance, and cleanroom hygiene.",
+        "title": "Effortless Maintenance"
       }
     ],
     "propertiesList": [
@@ -611,13 +500,13 @@
       }
     ],
     "sizes": {
-      "thicknesses": [
-        "0.5 mm - 5.0 mm"
-      ],
       "roundDimensions": [
         "125 mm"
       ],
-      "squareDimensions": []
+      "squareDimensions": [],
+      "thicknesses": [
+        "0.5 mm - 5.0 mm"
+      ]
     },
     "faqs": [],
     "audience": null,
@@ -625,109 +514,220 @@
     "metaTitle": null,
     "metaDescription": null,
     "published": true,
-    "menuGroup": "THERMOFORMING",
-    "menuTitle": "Taglus Autoform",
-    "menuDescription": "Automated sheet forming",
-    "sortOrder": 20,
-    "createdAt": "2026-10-15T09:56:49.058Z",
-    "updatedAt": "2026-10-16T05:59:48.064Z"
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:23.012Z",
+    "updatedAt": "2026-12-14T06:35:39.923Z"
   },
   {
-    "id": 11,
-    "slug": "taglus-ultra",
-    "name": "TAGLUS® ULTRA",
-    "template": "SHEET",
-    "category": "HIGH-FORCE ALIGNER SHEET",
-    "tagline": "More force. More control. More movement.",
-    "overview": "A high-force aligner sheet engineered for demanding orthodontic cases and accelerated treatment timelines. Some cases need more: moderate to severe crowding, significant rotations and challenging bite corrections require a material that delivers higher, sustained orthodontic forces without sacrificing clarity or comfort. Available for sale only in Asia Pacific, Europe and South America.",
-    "imagePath": "/products/ultra.jpg",
-    "propertiesIntro": "A high-force aligner sheet for demanding orthodontic cases: higher, sustained forces with high optical clarity and precise thermoforming adaptation.",
-    "testingNote": "",
+    "id": 5,
+    "slug": "taglus-autoform-roll",
+    "name": "TAGLUS AUTOMATED THERMOFORMING MACHINE ROLL",
+    "template": "ROLL",
+    "category": "THERMOFORMING EQUIPMENT & ROLLS",
+    "tagline": "Increase production capacity while reducing material cost up to 73%",
+    "overview": "Taglus aligner and retainer rolls are engineered specifically for automated high-speed thermoforming machines. Validated by industry-leading equipment including HAMER and ALVY Systems, they deliver consistent optical clarity, zero-stress thermoforming, and precision clinical adaptation across large-scale aligner production lines.",
+    "imagePath": "/trim-1.png",
+    "propertiesIntro": "Engineered to withstand rigorous automated feed cycles and high-pressure forming without thinning or thermal stress fractures.",
+    "testingNote": "Validated and certified by HAMER and ALVY Systems for automated thermoforming operations.",
     "features": [
       {
-        "title": "High Force Delivery",
-        "description": "Formulated to generate stronger initial forces than standard aligner materials, delivering more tooth movement per step for demanding cases."
+        "description": "Manufactured under ISO 13485:2016 standards with global biocompatibility approvals for aligner manufacturing.",
+        "title": "INTERNATIONALLY CERTIFIED MATERIAL"
       },
       {
-        "title": "Superior Clarity",
-        "description": "Maintains high optical clarity throughout the wear cycle while delivering higher orthodontic forces."
+        "description": "Offered across our entire material science portfolio including Taglus PU Flex, Premium, Standard, and TUFF formulations.",
+        "title": "AVAILABLE IN PU & PETG"
       },
       {
-        "title": "Precision Fit",
-        "description": "Excellent adaptation during thermoforming, including tight interproximal spaces and complex posterior anatomy."
+        "description": "Engineered specifically to produce uniform wall thickness and crisp margins under positive pressure forming systems.",
+        "title": "HIGH-PRESSURE OPTIMIZATION"
       },
       {
-        "title": "Biocompatible & Certified",
-        "description": "CE & TGA certified. BPA free and suitable for intraoral use throughout the treatment."
+        "description": "Continuous roll-fed automation eliminates individual sheet handling, maximizing operational yield and drastically cutting per-aligner material waste.",
+        "title": "UP TO 73% COST REDUCTION"
       }
     ],
     "propertiesList": [
       {
-        "label": "Material Type",
-        "value": "High-force aligner sheet"
+        "label": "Validated Systems",
+        "value": "HAMER & ALVY Systems"
       },
       {
-        "label": "Thickness",
-        "value": "0.762 mm · 1.0 mm"
+        "label": "Thickness Options",
+        "value": "0.76 mm, 0.80 mm, 1.02 mm"
       },
       {
-        "label": "Optical Clarity",
-        "value": "High, throughout the wear cycle"
+        "label": "Material Variants",
+        "value": "PU Flex, Premium, Standard, TUFF"
       },
       {
-        "label": "Certification",
-        "value": "CE & TGA"
-      },
-      {
-        "label": "BPA",
-        "value": "BPA-free"
-      },
-      {
-        "label": "Availability",
-        "value": "Asia Pacific, Europe & South America"
+        "label": "Feed System",
+        "value": "Automated Continuous Web-Roll"
       }
     ],
     "sizes": {
-      "thicknesses": [
-        "0.762 mm",
-        "1.0 mm"
+      "roundDimensions": [
+        "Continuous Web Roll"
       ],
-      "roundDimensions": [],
-      "squareDimensions": []
+      "squareDimensions": [
+        "Custom Roll Diameters"
+      ],
+      "thicknesses": [
+        "0.76 mm",
+        "0.80 mm",
+        "1.02 mm"
+      ]
     },
     "faqs": [
       {
-        "answer": "Both are high-performance aligner materials, but they serve different clinical needs. PU Flex is optimised for flexibility, patient comfort, and sustained gentle force across all cases. Ultra is formulated for higher force output, making it the choice for complex cases requiring more aggressive tooth movement per step.",
-        "question": "How does Ultra differ from PU Flex?"
+        "answer": "Taglus Automated Thermoforming Rolls are officially validated and optimized for HAMER, ALVY Systems, and other high-volume automated pressure forming equipment.",
+        "question": "Which automated thermoforming machines are compatible with Taglus rolls?"
       },
       {
-        "answer": "Yes. Taglus Ultra is compatible with most commercially available thermoforming units. Contact us or download the compatibility guide for specific working codes.",
-        "question": "Is it compatible with standard thermoforming machines?"
+        "answer": "Rolls are available in Taglus PU Flex (0.76 mm & 1.02 mm), Taglus Premium (0.76 mm & 1.02 mm), Taglus Standard (0.76 mm & 1.02 mm), and Taglus TUFF (0.80 mm).",
+        "question": "What material formulations are available in roll format?"
       }
     ],
-    "audience": [
-      {
-        "title": "Orthodontists",
-        "description": "Orthodontists managing complex cases: severe crowding, significant rotations or difficult bite corrections."
-      },
-      {
-        "title": "Clinicians",
-        "description": "Clinicians running accelerated aligner protocols who need higher per-step force."
-      },
-      {
-        "title": "Dental Labs",
-        "description": "Labs producing aligners for enterprise aligner companies with demanding clinical specifications."
-      }
-    ],
+    "audience": null,
     "extra": null,
-    "metaTitle": "Taglus Ultra | Taglus",
-    "metaDescription": "Taglus Ultra: a high-force aligner sheet for complex orthodontic cases, with high clarity and precise thermoforming fit.",
+    "metaTitle": null,
+    "metaDescription": null,
     "published": true,
-    "menuGroup": "ALIGNER",
-    "menuTitle": "Taglus Ultra",
-    "menuDescription": "High-force aligner sheet",
-    "sortOrder": 30,
-    "createdAt": "2026-10-19T05:46:47.741Z",
-    "updatedAt": "2026-10-19T08:39:14.887Z"
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:21.139Z",
+    "updatedAt": "2026-12-14T06:35:37.901Z"
+  },
+  {
+    "id": 4,
+    "slug": "taglus-model-resin",
+    "name": "TAGLUS 3D PRINT MODEL RESIN",
+    "template": "RESIN",
+    "category": "3D PRINTING DENTAL RESIN",
+    "tagline": "High-precision DLP/LCD 3D printing resin with smooth matte finish for dental models",
+    "overview": "Taglus Model Resin is engineered for high-precision, high-accuracy digital dental model making. Featuring high form and break stability, it offers superior resistance to abrasion, moisture, and light, making it the ideal choice for aligner, orthodontic, and crown & bridge models.",
+    "imagePath": "/taglus-model-risen-btl.png",
+    "propertiesIntro": "Formulated for open DLP, LCD, and SLA printers operating between 385nm and 405nm. Delivers crisp margins, non-brittle toughness, and optimal thermal resistance during thermoforming.",
+    "testingNote": "Benchmarked and tested for rigorous orthodontic workflows and high-speed thermoforming protocols.",
+    "features": [
+      {
+        "description": "Easy to clean with low viscosity, enabling faster tank resets and smooth resin flow.",
+        "title": "LIQUID & LOW VISCOSITY"
+      },
+      {
+        "description": "No irritating fumes or volatile monomers. Safe and comfortable laboratory working environment.",
+        "title": "ODOURLESS & SAFE"
+      },
+      {
+        "description": "Exceptional dimensional accuracy with minimal shrinkage post-curing for exact orthodontic fits.",
+        "title": "MINIMAL SHRINKAGE"
+      },
+      {
+        "description": "Not brittle. Easily withstands high thermoforming pressures, high impact forces, and drills.",
+        "title": "HARD BUT TOUGH"
+      },
+      {
+        "description": "Maintains high structural integrity and zero deformation under aligner pressure thermoforming.",
+        "title": "HEAT & MOISTURE RESISTANT"
+      },
+      {
+        "description": "Affordable digital dental production solution designed for commercial labs and clinical workflows.",
+        "title": "COST EFFECTIVE"
+      }
+    ],
+    "propertiesList": [
+      {
+        "label": "Hardness",
+        "value": "105 on R Scale"
+      },
+      {
+        "label": "Flexural Modulus of Elasticity",
+        "value": "10,433 KGF/CM²"
+      },
+      {
+        "label": "Tensile Strength",
+        "value": "205 KGF/CM²"
+      },
+      {
+        "label": "Viscosity",
+        "value": "300 mPa.s"
+      },
+      {
+        "label": "Technology",
+        "value": "DLP / LCD / SLA (385nm - 405nm)"
+      },
+      {
+        "label": "Volume / Net Weight",
+        "value": "1000g (1 Kg)"
+      }
+    ],
+    "sizes": {
+      "roundDimensions": [
+        "1000g Bottle"
+      ],
+      "squareDimensions": [
+        "1 Kg Pack"
+      ],
+      "thicknesses": [
+        "Standard Viscosity"
+      ]
+    },
+    "faqs": [
+      {
+        "answer": "Taglus Model Resin works seamlessly with standard open-material DLP, LCD, and SLA 3D printers operating at 385nm to 405nm wavelengths.",
+        "question": "Which 3D printers are compatible with Taglus Model Resin?"
+      },
+      {
+        "answer": "Yes, it is specially formulated with high heat and pressure resistance so models won't warp or deform during vacuum and pressure forming.",
+        "question": "Can Taglus printed models withstand aligner thermoforming?"
+      }
+    ],
+    "audience": null,
+    "extra": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "published": true,
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:20.500Z",
+    "updatedAt": "2026-12-14T06:35:37.216Z"
+  },
+  {
+    "id": 6,
+    "slug": "taglus-orthodontic-accessories",
+    "name": "TAGLUS ORTHODONTIC ACCESSORIES & CONSUMABLES",
+    "template": "ACCESSORIES",
+    "category": "ORTHODONTIC ACCESSORIES",
+    "tagline": "Essential chairside tools, branded packaging, and dental lab accessories",
+    "overview": "A complete suite of orthodontic delivery essentials and chairside accessories: Retainer Boxes, Aligner Chewies, Removal Tools, Pillow Boxes, and Articulators.",
+    "imagePath": "/acesories-1.jpeg",
+    "propertiesIntro": "Medical-grade polymers and precision engineering for orthodontic clinics.",
+    "testingNote": "Biocompatible and clinically evaluated.",
+    "features": [],
+    "propertiesList": [],
+    "sizes": {
+      "roundDimensions": [],
+      "squareDimensions": [],
+      "thicknesses": []
+    },
+    "faqs": [],
+    "audience": null,
+    "extra": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "published": true,
+    "menuGroup": null,
+    "menuTitle": null,
+    "menuDescription": null,
+    "sortOrder": 0,
+    "createdAt": "2026-12-14T06:35:21.775Z",
+    "updatedAt": "2026-12-14T06:35:38.570Z"
   }
 ]
