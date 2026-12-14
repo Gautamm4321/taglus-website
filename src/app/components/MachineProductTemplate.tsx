@@ -102,8 +102,8 @@ export default function MachineProductTemplate({ product }: { product: ProductVi
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          <div className="rounded-[2.5rem] p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
+          <div className="rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
             <div className="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-5 shrink-0">
               <Flame size={24} />
             </div>
@@ -115,7 +115,7 @@ export default function MachineProductTemplate({ product }: { product: ProductVi
             </p>
           </div>
 
-          <div className="rounded-[2.5rem] p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
+          <div className="rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
             <div className="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-5 shrink-0">
               <Gauge size={24} />
             </div>
@@ -127,7 +127,7 @@ export default function MachineProductTemplate({ product }: { product: ProductVi
             </p>
           </div>
 
-          <div className="rounded-[2.5rem] p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
+          <div className="rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
             <div className="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-5 shrink-0">
               <Monitor size={24} />
             </div>
@@ -139,7 +139,7 @@ export default function MachineProductTemplate({ product }: { product: ProductVi
             </p>
           </div>
 
-          <div className="rounded-[2.5rem] p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
+          <div className="rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300">
             <div className="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-5 shrink-0">
               <Volume2 size={24} />
             </div>

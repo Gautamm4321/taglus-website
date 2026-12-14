@@ -21,7 +21,7 @@ const COMPANY_LINKS = [
 
 /* ---------- Social icons (inline SVG: lucide no longer ships brand logos) ---------- */
 
-const svgProps = { viewBox: "0 0 24 24", className: "w-[18px] h-[18px]", fill: "currentColor", "aria-hidden": true } as const;
+const svgProps = { viewBox: "0 0 24 24", className: "w-5 h-5 sm:w-[22px] sm:h-[22px]", fill: "currentColor", "aria-hidden": true } as const;
 
 const SOCIALS: { label: string; href: string; icon: ReactNode }[] = [
   {
@@ -57,7 +57,7 @@ const SOCIALS: { label: string; href: string; icon: ReactNode }[] = [
     label: "X",
     href: "https://x.com/Taglus_Official",
     icon: (
-      <svg {...svgProps} className="w-4 h-4">
+      <svg {...svgProps} className="w-[18px] h-[18px] sm:w-5 sm:h-5">
         <path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" />
       </svg>
     ),
@@ -66,7 +66,7 @@ const SOCIALS: { label: string; href: string; icon: ReactNode }[] = [
     label: "WhatsApp",
     href: "https://wa.me/919930905047",
     icon: (
-      <svg {...svgProps}>
+      <svg {...svgProps} className="w-6 h-6 sm:w-[26px] sm:h-[26px]">
         <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.24-.64.8-.78.96-.15.17-.29.19-.54.07-.25-.13-1.04-.39-1.98-1.23-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.86.85-.86 2.06 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z" />
       </svg>
     ),
@@ -74,12 +74,12 @@ const SOCIALS: { label: string; href: string; icon: ReactNode }[] = [
   {
     label: "Call +91 99309 05047",
     href: "tel:+919930905047",
-    icon: <Phone size={17} strokeWidth={1.8} />,
+    icon: <Phone strokeWidth={1.8} className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />,
   },
   {
     label: "Email info@taglus.com",
     href: "mailto:info@taglus.com",
-    icon: <Mail size={17} strokeWidth={1.8} />,
+    icon: <Mail strokeWidth={1.8} className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />,
   },
 ];
 
@@ -146,7 +146,7 @@ export default function Footer() {
                     rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     aria-label={s.label}
                     title={s.label}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E8DCC8]/25 text-[#E8DCC8] hover:text-white hover:border-sky-400 hover:bg-sky-500/15 flex items-center justify-center transition-colors"
+                    className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[#E8DCC8]/25 text-[#E8DCC8] hover:text-white hover:border-sky-400 hover:bg-sky-500/15 flex items-center justify-center transition-colors"
                   >
                     {s.icon}
                   </a>

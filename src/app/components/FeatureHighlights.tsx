@@ -46,7 +46,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     products: [
       { name: "Taglus Model Resin", tag: "Flagship", desc: "Precision for treatment models" },
       { name: "Water-Washable Resin", tag: "Eco Workflow", desc: "Simplified cleaning workflow without IPA" },
-      { name: "Low-Odor Resin", tag: "Comfort", desc: "Designed for a more comfortable lab working environment" }
+      { name: "Odourless Resin", tag: "Comfort", desc: "Virtually odourless, for a more comfortable lab environment" }
     ],
     mediaType: "grid-resins",
     mediaLabel: "",
@@ -62,7 +62,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
         imagePath: "/resin-water-washable-splash.webp" 
       },
       { 
-        title: "Low-Odor Resin", 
+        title: "Odourless Resin", 
         subtitle: "Lab Comfort", 
         imagePath: "/resin-model-splash.webp" 
       }
@@ -83,20 +83,32 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     ],
     products: [
       { name: "Taglus Sheets", tag: "Materials", desc: "Premium | Ultra | Tuff | Duoform" },
-      { name: "Taglus Duoform", tag: "Hardware", desc: "Sub-second heat-up pressure former" }
+      { name: "Taglus Duoform", tag: "Hardware", desc: "Sub-second heat-up pressure former" },
+      { name: "Taglus Autoform", tag: "Sheet-Fed", desc: "Automated sheet forming" },
+      { name: "Taglus Autoform Roll", tag: "Roll-Fed", desc: "Roll-fed forming for production volume" }
     ],
-    mediaType: "grid-duo",
-    mediaLabel: "Thermoforming Machine & Sheet Material",
+    mediaType: "grid-quad",
+    mediaLabel: "Thermoforming Machines & Sheet Material",
     mediaItems: [
       { 
-        title: "Thermoforming Machine", 
-        subtitle: "Taglus Duoform Pressure Former", 
-        imagePath: "/Form-1-img.jpeg" 
+        title: "Taglus Duoform", 
+        subtitle: "Sub-Second Pressure Former", 
+        imagePath: "/home-products/duoform-tile.webp" 
       },
       { 
         title: "Taglus Clear Sheet", 
         subtitle: "Ultra / Premium Thermoforming Disc", 
         imagePath: "/Form-2-img.jpeg" 
+      },
+      { 
+        title: "Taglus Autoform", 
+        subtitle: "Automated Sheet Forming", 
+        imagePath: "/home-products/autoform-tile.webp" 
+      },
+      { 
+        title: "Taglus Autoform Roll", 
+        subtitle: "Roll-Fed Forming for Production Volume", 
+        imagePath: "/home-products/autoform-roll-tile.webp" 
       }
     ]
   },
@@ -123,12 +135,12 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
       { 
         title: "5X Trimming Machine", 
         subtitle: "Milling cutter follows margin contour", 
-        imagePath: "/trim-1.webp" 
+        imagePath: "/home-products/5x-trim-tile.webp" 
       },
       { 
         title: "LAC Laser Cutter", 
         subtitle: "Contactless CO2 Laser Precision", 
-        imagePath: "/trim-2.webp" 
+        imagePath: "/home-products/lac-tile.webp" 
       }
     ]
   },

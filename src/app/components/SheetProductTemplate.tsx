@@ -34,10 +34,10 @@ export default function SheetProductTemplate({ product }: { product: SheetProduc
   return (
     <article className="w-full select-none pt-28 sm:pt-36 pb-28">
       {/* ================= 1. HERO SECTION ================= */}
-      <section className="relative px-4 sm:px-8 max-w-7xl mx-auto mb-20 sm:mb-28">
+      <section className="relative px-4 sm:px-8 max-w-7xl mx-auto mb-10 md:mb-28">
         <div className="absolute top-1/4 left-1/3 w-[850px] h-[500px] bg-sky-500/10 blur-[160px] hidden pointer-events-none -z-10" />
 
-        <div className="animate-fade-up grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="animate-fade-up grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-12 lg:gap-14 items-center">
           {/* Left Text Body */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-[#E8DCC8]/25 text-sky-300 text-xs font-semibold tracking-widest uppercase backdrop-blur-md">
@@ -80,7 +80,7 @@ export default function SheetProductTemplate({ product }: { product: SheetProduc
 
           {/* Right Product Image (Expanded Size, Hover Blocked) */}
           <div className="lg:col-span-6 flex items-center justify-center">
-            <div className="animate-float relative w-full max-w-[580px] lg:max-w-[640px] aspect-square flex items-center justify-center">
+            <div className="animate-float relative w-full max-w-[580px] lg:max-w-[640px] aspect-[3/2] md:aspect-square flex items-center justify-center">
               <Image
                 src={product.imagePath}
                 alt={product.name}
@@ -95,16 +95,16 @@ export default function SheetProductTemplate({ product }: { product: SheetProduc
       </section>
 
       {/* ================= 2. KEY FEATURES (4 TILES) ================= */}
-      <section className="px-4 sm:px-8 max-w-7xl mx-auto mb-20 sm:mb-28">
+      <section className="px-4 sm:px-8 max-w-7xl mx-auto mb-14 md:mb-28">
         <h2 className="sr-only">Key features of {product.name}</h2>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 ${featureCols} gap-6`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${featureCols} gap-3 md:gap-6`}>
           {product.features.map((feat, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-3xl bg-[#182f4b]/80 border border-[#E8DCC8]/20 flex flex-col justify-between hover:border-sky-400/50 transition-all duration-300"
+              className="p-4 md:p-6 rounded-2xl md:rounded-3xl bg-[#182f4b]/80 border border-[#E8DCC8]/20 flex flex-col justify-start hover:border-sky-400/50 transition-all duration-300"
             >
               <div>
-                <span className="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-mono text-xs font-bold mb-4">
+                <span className="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-mono text-xs font-bold mb-2.5 md:mb-4">
                   0{idx + 1}
                 </span>
                 <h3 className="text-base sm:text-lg font-bold uppercase tracking-tight leading-snug text-[#E8DCC8] mb-2">
@@ -130,11 +130,11 @@ export default function SheetProductTemplate({ product }: { product: SheetProduc
               Built For Your Workflow
             </h2>
           </div>
-          <div className={`grid grid-cols-1 sm:grid-cols-2 ${audienceCols} gap-6`}>
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${audienceCols} gap-3 sm:gap-6`}>
             {audience.map((item, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-3xl bg-[#182f4b]/80 border border-[#E8DCC8]/20 hover:border-sky-400/50 transition-all duration-300"
+                className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#182f4b]/80 border border-[#E8DCC8]/20 hover:border-sky-400/50 transition-all duration-300"
               >
                 <span className="w-10 h-10 rounded-2xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4">
                   <Users size={18} />

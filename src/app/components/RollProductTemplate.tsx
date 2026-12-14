@@ -117,13 +117,13 @@ export default function RollProductTemplate({ content }: { content: RollContent 
                     </h2>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-6 items-stretch">
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-6 items-stretch">
                     {c.advantages.map((item, idx) => {
                         const Icon = ADVANTAGE_ICONS[idx % ADVANTAGE_ICONS.length];
                         return (
                             <div
                                 key={idx}
-                                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] rounded-[2.5rem] p-6 sm:p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300"
+                                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-7 border border-[#E8DCC8]/20 bg-[#182f4b]/90 backdrop-blur-2xl flex flex-col justify-start hover:border-sky-400/40 transition-all duration-300"
                             >
                                 <div className="w-12 h-12 rounded-2xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-5 shrink-0">
                                     <Icon size={24} />

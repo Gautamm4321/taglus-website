@@ -30,6 +30,9 @@ const PRODUCT_PAGES: Record<string, string> = {
   "taglus-model-resin": "/products/taglus-model-resin",
   "taglus-waterwash-resin": "/products/taglus-model-resin",
   "taglus-duoform": "/products/taglus-duoform",
+  "taglus-odourless-resin": "/products/taglus-model-resin",
+  "taglus-autoform": "/products/taglus-autoform",
+  "taglus-autoform-roll": "/products/taglus-autoform-roll",
 };
 
 const PRODUCTS: ProductItem[] = [
@@ -104,6 +107,20 @@ const PRODUCTS: ProductItem[] = [
     highlight: "No distortion under vacuum/pressure thermoforming"
   },
   {
+    id: "taglus-odourless-resin",
+    name: "Model Resin Odourless",
+    category: "resins",
+    badge: "Low-Odour Lab",
+    tagline: "Virtually odourless model resin with high strength, for a more comfortable lab environment.",
+    imagePath: "/home-products/odourless-resin.webp", imageScale: 0.8,
+    specs: [
+      { label: "Wavelength", value: "385nm & 405nm" },
+      { label: "Odour Level", value: "Virtually Odourless" },
+      { label: "Shade", value: "Tan" }
+    ],
+    highlight: "Minimizes irritating laboratory fumes before and after printing"
+  },
+  {
     id: "taglus-waterwash-resin",
     name: "Water-Washable Resin",
     category: "resins",
@@ -131,6 +148,34 @@ const PRODUCTS: ProductItem[] = [
       { label: "Interface", value: "Touchscreen Programmed" }
     ],
     highlight: "Adapts sheets into tight interproximal undercut regions"
+  },
+  {
+    id: "taglus-autoform",
+    name: "Taglus Autoform",
+    category: "machines",
+    badge: "Automated Forming",
+    tagline: "All-in-one industrial thermoforming for 125 mm round sheets, producing 120-140 aligners per hour.",
+    imagePath: "/home-products/autoform-machine.webp",
+    specs: [
+      { label: "Output", value: "120-140 Aligners / Hour" },
+      { label: "Sheet Thickness", value: "0.5 - 5.0 mm" },
+      { label: "Forming Pressure", value: "4-5 Bar" }
+    ],
+    highlight: "Forms aligners, retainers, night guards and bleaching trays"
+  },
+  {
+    id: "taglus-autoform-roll",
+    name: "Taglus Autoform Roll",
+    category: "machines",
+    badge: "Roll-Fed Production",
+    tagline: "All-in-one thermoforming machine fed by aligner and retainer sheet rolls for high-volume labs.",
+    imagePath: "/home-products/autoform-rolls.webp",
+    specs: [
+      { label: "Capacity", value: "120 Aligners / Hour" },
+      { label: "Material Feed", value: "PU & PETG Rolls" },
+      { label: "Material Savings", value: "Up to 73%" }
+    ],
+    highlight: "Validated by HAMER & ALVY Systems for automated production"
   },
   {
     id: "taglus-lac",
