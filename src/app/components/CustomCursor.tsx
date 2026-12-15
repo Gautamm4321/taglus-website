@@ -50,6 +50,11 @@ export default function CustomCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
+      // data-cursor="hide": hide the dot, the normal hand pointer shows instead (see globals.css)
+      const hide = !!target.closest('[data-cursor="hide"]');
+      gsap.to(dotRef.current, { opacity: hide ? 0 : 1, duration: 0.12 });
+      if (hide) return;
+
       const isInteractive = target.closest(
         'a, button, input, textarea, select, [role="button"], .glass-box, .group, table tr'
       );

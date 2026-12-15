@@ -16,6 +16,14 @@
   }
 }
 
+/* Elements marked data-cursor="hide" show the normal hand pointer instead of the cream dot */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor [data-cursor="hide"],
+  html.has-custom-cursor [data-cursor="hide"] * {
+    cursor: pointer !important;
+  }
+}
+
 :root {
   --bg-darkest: #182f4b;
   --bg-glow: #0a1628;

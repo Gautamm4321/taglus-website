@@ -63,6 +63,7 @@ type NavLink = { title: string; desc: string; href: string; isPdf?: boolean };
 // Shared by the desktop dropdowns and the mobile menu (edit links in one place)
 const RESOURCES_LINKS: NavLink[] = [
   { title: "Product Catalogue", desc: "Flip through our full portfolio", href: "/catalogue" },
+  { title: "IFUs for Thermoforming Sheets", desc: "Instructions for Use, free PDFs", href: "/ifu" },
   { title: "Case Studies", desc: "Real cases, real workflows", href: "/case-studies" },
   { title: "Blog & News", desc: "Material science, made practical", href: "/blog" },
 ];

@@ -202,11 +202,11 @@ export default function CatalogueFlipbook({ pages }: { pages: string[] }) {
 
       {/* Page templates (hidden): copied into the book on load */}
       <div ref={template} hidden aria-hidden>
-        {/* Front cover: vertical Taglus factory photo */}
+        {/* Front cover: Taglus logo on navy (same style as the back cover) */}
         <div className="book-page" data-density="hard">
-          <div className="relative h-full w-full overflow-hidden bg-[#182f4b]">
+          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#182f4b]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/factory-landscape-image.jpg" alt="Taglus factory" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/logo-tuglas.png" alt="Taglus" className="w-[75%] h-auto" />
           </div>
         </div>
         {/* Every page of the printed catalogue */}
