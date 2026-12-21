@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import Header from "../../components/header";
 import Footer from "../../components/Footer";
@@ -95,6 +96,15 @@ const md: Components = {
       />
     ) : null,
   hr: () => <hr className="my-6 border-[#E8DCC8]/10" />,
+  // Tables (comparison charts in articles). Wide tables scroll sideways on phones.
+  table: ({ children }) => (
+    <div className="my-4 overflow-x-auto rounded-2xl border border-[#E8DCC8]/15" data-lenis-prevent>
+      <table className="w-full min-w-[560px] border-collapse text-left text-sm sm:text-[0.95rem]">{children}</table>
+    </div>
+  ),
+  thead: ({ children }) => <thead className="bg-sky-400/10">{children}</thead>,
+  th: ({ children }) => <th className="border-b border-[#E8DCC8]/15 px-4 py-3 font-bold text-[#E8DCC8]">{children}</th>,
+  td: ({ children }) => <td className="border-t border-[#E8DCC8]/10 px-4 py-3 align-top text-[#E8DCC8]/85">{children}</td>,
 };
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -162,7 +172,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Body */}
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-12 space-y-5">
-            <ReactMarkdown components={md}>{post.content}</ReactMarkdown>
+            <ReactMarkdown components={md} remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
           </div>
 
           {/* Share + CTA */}

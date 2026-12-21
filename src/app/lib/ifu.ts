@@ -14,7 +14,6 @@ export type IfuDoc = {
 
 export const IFU_DOCS: IfuDoc[] = [
   { slug: "taglus-premium", title: "Taglus Premium", desc: "Aligner and retainer sheet with enhanced aesthetics", file: "/ifu/taglus-premium-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-premium-v3.webp", pages: 6 },
-  { slug: "taglus-ultra", title: "Taglus Ultra", desc: "High-force aligner sheet", file: "/ifu/taglus-ultra-ifu.pdf", thumb: "/ifu/thumbs/taglus-ultra.webp", pages: 6 },
   { slug: "taglus-pu-flex", title: "Taglus PU Flex", desc: "Flexible, strong polyurethane aligner sheet", file: "/ifu/taglus-pu-flex-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-pu-flex-v3.webp", pages: 6 },
   { slug: "taglus-standard", title: "Taglus Standard", desc: "High-clarity aligner and retainer sheet", file: "/ifu/taglus-standard-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-standard-v3.webp", pages: 5 },
   { slug: "taglus-tuff", title: "Taglus TUFF", desc: "Thinnest, ultra-comfortable retainer sheet", file: "/ifu/taglus-tuff-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-tuff-v3.webp", pages: 5 },

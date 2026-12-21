@@ -7,7 +7,7 @@ import { IFU_DOCS } from "../lib/ifu";
 export const metadata: Metadata = {
   title: "IFUs for Thermoforming Sheets",
   description:
-    "Instructions for Use (IFU) PDFs for Taglus thermoforming sheets: Premium, Ultra, PU Flex, Standard, TUFF, Hard & Soft and Smiles.",
+    "Instructions for Use (IFU) PDFs for Taglus thermoforming sheets: Premium, PU Flex, Standard, TUFF, Hard & Soft and Smiles.",
   alternates: { canonical: "/ifu" },
   openGraph: { url: "/ifu" },
 };

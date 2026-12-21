@@ -210,12 +210,12 @@ export const ACCESSORIES_DEFAULTS: AccessoriesContent = {
       buttonText: "EXPLORE REMOVAL TOOL",
     },
     {
-      category: "LUXURY ALIGNER PACKAGING",
+      category: "CROWN PACKAGING",
       title: "Premium Dental Pillow Boxes",
       description:
-        "Sleek and sustainable branded secondary packaging designed to deliver aligners and retainers with an uncompromising premium patient experience.",
+        "Pillow-style packaging for presenting and supplying dental crowns.",
       bullets:
-        "Available in 1-inch, 2-inch, and 3-inch depth configurations\nFully customizable with clinical brand identity\nEco-conscious and sustainable recyclable material\nProfessional presentation for aligner start kits",
+        "Available in 1-inch, 2-inch, and 3-inch depth configurations\nFully customizable with clinical brand identity\nEco-conscious and sustainable recyclable material\nProfessional presentation for crowns",
       image: "/acesories-F.jpeg",
       imageSize: "full",
       buttonText: "VIEW PACKAGING SIZES",

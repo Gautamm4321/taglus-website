@@ -47,7 +47,7 @@ const MENU_COLUMNS: { group: MenuGroupName; title: string; upcoming?: MenuItem[]
     fixed: [
       { name: "Retainer Box", desc: "Protective retainer case", href: "/products/taglus-orthodontic-accessories#taglus-retainer-boxes" },
       { name: "Orthodontic Accessories", desc: "Chewies & removal tools", href: "/products/taglus-orthodontic-accessories#taglus-aligner-chewies" },
-      { name: "Membrane / Pillow Box", desc: "Smart aligner packaging", href: "/products/taglus-orthodontic-accessories#premium-dental-pillow-boxes" },
+      { name: "Membrane / Pillow Box", desc: "Packaging for crowns", href: "/products/taglus-orthodontic-accessories#premium-dental-pillow-boxes" },
       { name: "Articulator", desc: "Dental model articulator", href: "/products/taglus-orthodontic-accessories#articulator-with-stopper" },
       { name: "Impression Tray", desc: "Trays for dental impressions", href: "/products/taglus-orthodontic-accessories#taglus-dental-impression-trays" },
     ],

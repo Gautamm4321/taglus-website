@@ -182,7 +182,7 @@ const ACCESSORY_TEXT: Record<string, { description: string; bullets: string; but
     buttonText: "ENQUIRE ABOUT THIS PRODUCT",
   },
   "Premium Dental Pillow Boxes": {
-    description: "Pillow-style packaging for presenting or supplying compatible dental appliances and accessories.",
+    description: "Pillow-style packaging for presenting and supplying dental crowns.",
     bullets: "Compact packaging format\nSupports organised presentation of compatible products\nDimensions, material and pack quantity help you choose the right option",
     buttonText: "ENQUIRE ABOUT THIS PRODUCT",
   },

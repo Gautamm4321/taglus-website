@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   openGraph: { url: "/catalogue" },
 };
 
-/** The pages of /Taglus-Product-Catalogue.pdf, saved as images in public/catalogue (page-01 … page-20). */
+/** The pages of /Taglus-Product-Catalogue.pdf (Sept 2026 brochure), saved as images in public/catalogue/2026 (page-01 … page-20). */
 const PAGE_COUNT = 20;
-const PAGES = Array.from({ length: PAGE_COUNT }, (_, i) => `/catalogue/page-${String(i + 1).padStart(2, "0")}.webp`);
+const PAGES = Array.from({ length: PAGE_COUNT }, (_, i) => `/catalogue/2026/page-${String(i + 1).padStart(2, "0")}.webp`);
 
 export default function CataloguePage() {
   return (
