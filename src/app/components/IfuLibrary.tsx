@@ -3,81 +3,147 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText, X } from "lucide-react";
 import { requestIfu } from "../actions/ifuActions";
-import type { IfuDoc } from "../lib/ifu";
+import { COUNTRIES } from "../lib/countries";
+import { IFU_LANGUAGES, IFU_TERMS, IFU_TERMS_FOOTER, IFU_USER_TYPES, type IfuDoc } from "../lib/ifu";
 
-const inputClass =
-  "w-full border border-[#E8DCC8]/35 bg-transparent px-4 py-3.5 text-sm sm:text-base text-[#E8DCC8] placeholder:text-[#E8DCC8]/55 outline-none transition-colors focus:border-sky-400 aria-[invalid=true]:border-red-400 rounded-lg";
+const REMEMBER_KEY = "taglus-ifu-email";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+type Remembered = { email: string; optIn: boolean };
+
+function readRemembered(): Remembered | null {
+  try {
+    const raw = localStorage.getItem(REMEMBER_KEY);
+    return raw ? (JSON.parse(raw) as Remembered) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveRemembered(value: Remembered) {
+  try {
+    localStorage.setItem(REMEMBER_KEY, JSON.stringify(value));
+  } catch {
+    /* storage blocked: the email pop-up simply shows again next time */
+  }
+}
+
+/** Opens the PDF in a new tab straight from the click, so browsers never block it. */
+function openPdf(file: string) {
+  const a = document.createElement("a");
+  a.href = file;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+const fieldClass =
+  "w-full rounded-lg border border-[#E8DCC8]/35 bg-[#182f4b] px-4 py-3 text-sm sm:text-base text-[#E8DCC8] outline-none transition-colors focus:border-sky-400 aria-[invalid=true]:border-red-400";
+const labelClass = "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E8DCC8]/80";
 
 /**
- * IFU cards. Every time the page opens, the form is shown straight away and can't be closed until
- * it is submitted (no close button; outside clicks and Esc do nothing). After that every PDF opens.
+ * IFU page, following the client's reference (ifu.merillife.com):
+ * 1. Entry form as soon as the page opens: Terms of Use + Country, Language and user type. It can't be
+ *    closed until it is accepted.
+ * 2. Opening an IFU asks for an email address (Skip is allowed). "Remember me" stops the pop-up on this
+ *    browser; the remembered email is still recorded for each download.
  */
 export default function IfuLibrary({ docs }: { docs: IfuDoc[] }) {
-  const [locked, setLocked] = useState(true);
-  const [pending, setPending] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [formError, setFormError] = useState("");
-  const firstField = useRef<HTMLInputElement>(null);
+  // Entry form
+  const [entered, setEntered] = useState(false);
+  const [country, setCountry] = useState("");
+  const [language, setLanguage] = useState<string>(IFU_LANGUAGES[0]);
+  const [userType, setUserType] = useState("");
+  const [entryTried, setEntryTried] = useState(false);
+  const firstSelect = useRef<HTMLSelectElement>(null);
 
-  // While the form is up: lock page scroll and focus the first field
+  // Email pop-up
+  const [emailFor, setEmailFor] = useState<IfuDoc | null>(null);
+  const [email, setEmail] = useState("");
+  const [optIn, setOptIn] = useState(false);
+  const [remember, setRemember] = useState(false);
+  const [emailError, setEmailError] = useState("");
+  const emailField = useRef<HTMLInputElement>(null);
+
+  const modalOpen = !entered || !!emailFor;
+
+  // Lock page scroll while a pop-up is open
   useEffect(() => {
-    if (!locked) return;
+    if (!modalOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.taglusLenis?.stop();
-    const t = setTimeout(() => firstField.current?.focus(), 350);
+    const t = setTimeout(() => (entered ? emailField.current : firstSelect.current)?.focus(), 350);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.taglusLenis?.start();
       clearTimeout(t);
     };
-  }, [locked]);
+  }, [modalOpen, entered]);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (pending) return;
-    setPending(true);
-    setErrors({});
-    setFormError("");
-    try {
-      const res = await requestIfu(new FormData(e.currentTarget));
-      if (res.status === "success") {
-        setLocked(false);
-      } else {
-        setErrors(res.fieldErrors ?? {});
-        setFormError(res.error);
-      }
-    } catch {
-      setFormError("Something went wrong. Please try again.");
-    } finally {
-      setPending(false);
-    }
+  // Esc closes the email pop-up only (the entry form must be accepted)
+  useEffect(() => {
+    if (!emailFor) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setEmailFor(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [emailFor]);
+
+  function record(doc: IfuDoc, addr: string, wantsUpdates: boolean) {
+    const fd = new FormData();
+    fd.set("email", addr);
+    fd.set("doc", doc.slug);
+    fd.set("country", country);
+    fd.set("language", language);
+    fd.set("userType", userType);
+    fd.set("optIn", String(wantsUpdates));
+    requestIfu(fd).catch(() => {
+      /* the PDF is already open; nothing else to do */
+    });
   }
 
-  const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement>, ref?: React.Ref<HTMLInputElement>) => (
-    <div>
-      <label htmlFor={`ifu-${name}`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#E8DCC8]/80">
-        {label}
-      </label>
-      <input
-        ref={ref}
-        id={`ifu-${name}`}
-        name={name}
-        required
-        aria-invalid={!!errors[name]}
-        aria-describedby={errors[name] ? `ifu-${name}-err` : undefined}
-        className={inputClass}
-        {...props}
-      />
-      {errors[name] && (
-        <p id={`ifu-${name}-err`} role="alert" className="mt-1 text-xs text-red-300 !text-left">
-          {errors[name]}
-        </p>
-      )}
-    </div>
-  );
+  function onEnter(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setEntryTried(true);
+    if (country && language && userType) setEntered(true);
+  }
+
+  function onView(doc: IfuDoc) {
+    const saved = readRemembered();
+    if (saved && EMAIL_RE.test(saved.email)) {
+      openPdf(doc.file);
+      record(doc, saved.email, saved.optIn);
+      return;
+    }
+    setEmailError("");
+    setEmailFor(doc);
+  }
+
+  function onEmailSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!emailFor) return;
+    const addr = email.trim().toLowerCase();
+    if (!EMAIL_RE.test(addr)) {
+      setEmailError("Please enter a valid email address.");
+      return;
+    }
+    openPdf(emailFor.file);
+    record(emailFor, addr, optIn);
+    if (remember) saveRemembered({ email: addr, optIn });
+    setEmailFor(null);
+  }
+
+  function onSkip() {
+    if (!emailFor) return;
+    openPdf(emailFor.file);
+    setEmailFor(null);
+  }
+
+  const missing = (v: string) => entryTried && !v;
 
   return (
     <>
@@ -101,17 +167,15 @@ export default function IfuLibrary({ docs }: { docs: IfuDoc[] }) {
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#E8DCC8]">{doc.title}</h2>
                 <p className="text-sm text-[#E8DCC8]/85 !text-left">{doc.desc}</p>
-                {/* A real link, so the browser opens the PDF itself in a new tab. Only the button reacts to hover. */}
-                <a
-                  href={doc.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => onView(doc)}
                   data-cursor="hide"
                   aria-label={`View ${doc.title} IFU (PDF, opens in a new tab)`}
                   className="mt-auto inline-flex w-fit items-center gap-2 rounded-full border border-[#E8DCC8]/25 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#E8DCC8] transition-colors hover:border-transparent hover:bg-gradient-to-r hover:from-[#0052cc] hover:to-[#00d4ff] hover:text-white"
                 >
                   View IFU <ExternalLink size={13} aria-hidden />
-                </a>
+                </button>
               </div>
             </div>
           </li>
@@ -119,7 +183,7 @@ export default function IfuLibrary({ docs }: { docs: IfuDoc[] }) {
       </ul>
 
       <AnimatePresence>
-        {locked && (
+        {modalOpen && (
           <motion.div
             className="fixed inset-0 z-[300] flex items-center justify-center p-4 sm:p-6"
             initial={{ opacity: 0 }}
@@ -127,54 +191,193 @@ export default function IfuLibrary({ docs }: { docs: IfuDoc[] }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-            {/* Backdrop: clicks here do nothing, the form must be submitted */}
-            <div aria-hidden className="absolute inset-0 bg-[#01030a]/80 backdrop-blur-md" />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="ifu-title"
-              data-lenis-prevent
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-[520px] max-h-[92vh] overflow-y-auto rounded-2xl border border-[#E8DCC8]/15 bg-[#182f4b] p-6 sm:p-8 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)]"
-            >
-              <p className="text-[11px] font-bold uppercase tracking-widest text-sky-300">Instructions for Use</p>
-              <h2 id="ifu-title" className="mt-2 text-2xl sm:text-3xl font-black uppercase leading-tight text-[#E8DCC8]">
-                IFUs for Thermoforming Sheets
-              </h2>
-              <p className="mt-2 text-sm text-[#E8DCC8]/85 !text-left">
-                Please fill in your details to view the IFU documents.
-              </p>
+            {/* Backdrop: closes the email pop-up; does nothing while the entry form is up */}
+            <div
+              aria-hidden
+              onClick={() => entered && setEmailFor(null)}
+              className="absolute inset-0 bg-[#01030a]/80 backdrop-blur-md"
+            />
 
-              <form onSubmit={onSubmit} noValidate className="mt-6 space-y-4">
-                <div aria-hidden className="absolute -left-[9999px]">
-                  <label>
-                    Company website
-                    <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
-                  </label>
+            {!entered ? (
+              /* ============ 1. ENTRY FORM: Terms of Use + Country / Language / Choose One ============ */
+              <motion.div
+                key="entry"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="ifu-entry-title"
+                data-lenis-prevent
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex w-full max-w-[680px] max-h-[92vh] flex-col overflow-hidden rounded-2xl border border-[#E8DCC8]/15 bg-[#182f4b] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)]"
+              >
+                <div className="px-6 pt-6 sm:px-8 sm:pt-8">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-sky-300">e-IFU · Instructions for Use</p>
+                  <h2 id="ifu-entry-title" className="mt-2 text-2xl sm:text-3xl font-black uppercase leading-tight text-[#E8DCC8]">
+                    Terms of Use
+                  </h2>
                 </div>
-                {field("name", "Name", { type: "text", autoComplete: "name", placeholder: "Your full name" }, firstField)}
-                {field("email", "Email Address", { type: "email", autoComplete: "email", placeholder: "you@example.com" })}
-                {field("phone", "Contact Number", { type: "tel", autoComplete: "tel", placeholder: "+91 98765 43210" })}
-                {field("country", "Country", { type: "text", autoComplete: "country-name", placeholder: "Country" })}
 
-                {formError && (
-                  <p role="alert" className="text-sm text-red-300 !text-left">
-                    {formError}
-                  </p>
-                )}
+                {/* Terms text scrolls on its own so the form stays visible */}
+                <div className="mx-6 mt-4 min-h-[120px] flex-1 overflow-y-auto rounded-xl border border-[#E8DCC8]/15 bg-white/[0.03] px-4 py-4 sm:mx-8 sm:px-5">
+                  {IFU_TERMS.map((block, i) => (
+                    <div key={i} className={i ? "mt-4" : ""}>
+                      {block.heading && (
+                        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-[#E8DCC8]">{block.heading}</p>
+                      )}
+                      <div className="space-y-2.5">
+                        {block.paragraphs.map((p) => (
+                          <p key={p.slice(0, 40)} className="text-[13px] sm:text-sm leading-relaxed text-[#E8DCC8]/85 !text-left">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <p className="mt-4 text-[11px] text-[#E8DCC8]/60 !text-left">{IFU_TERMS_FOOTER}</p>
+                </div>
 
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="w-full rounded-lg bg-gradient-to-r from-[#0052cc] via-[#0088ff] to-[#00d4ff] px-6 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-95 disabled:opacity-60"
+                <form onSubmit={onEnter} noValidate className="grid gap-4 px-6 pb-6 pt-5 sm:grid-cols-3 sm:px-8 sm:pb-8">
+                  <div>
+                    <label htmlFor="ifu-country" className={labelClass}>Country</label>
+                    <select
+                      ref={firstSelect}
+                      id="ifu-country"
+                      value={country}
+                      onChange={(e) => setCountry(e.target.value)}
+                      aria-invalid={missing(country)}
+                      className={fieldClass}
+                    >
+                      <option value="">Select country</option>
+                      {COUNTRIES.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="ifu-language" className={labelClass}>Language</label>
+                    <select id="ifu-language" value={language} onChange={(e) => setLanguage(e.target.value)} className={fieldClass}>
+                      {IFU_LANGUAGES.map((l) => (
+                        <option key={l} value={l}>{l}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="ifu-type" className={labelClass}>Choose One</label>
+                    <select
+                      id="ifu-type"
+                      value={userType}
+                      onChange={(e) => setUserType(e.target.value)}
+                      aria-invalid={missing(userType)}
+                      className={fieldClass}
+                    >
+                      <option value="">Select</option>
+                      {IFU_USER_TYPES.map((t) => (
+                        <option key={t} value={t}>{t}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {entryTried && (!country || !userType) && (
+                    <p role="alert" className="sm:col-span-3 text-sm text-red-300 !text-left">
+                      Please select your country and choose one option to continue.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="sm:col-span-3 w-full rounded-lg bg-gradient-to-r from-[#0052cc] via-[#0088ff] to-[#00d4ff] px-6 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white transition-opacity hover:opacity-95"
+                  >
+                    I Agree &amp; Continue
+                  </button>
+                </form>
+              </motion.div>
+            ) : (
+              emailFor && (
+                /* ============ 2. EMAIL POP-UP when opening an IFU ============ */
+                <motion.div
+                  key="email"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="ifu-email-title"
+                  data-lenis-prevent
+                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 16, scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative w-full max-w-[600px] max-h-[92vh] overflow-y-auto rounded-2xl border border-[#E8DCC8]/15 bg-[#182f4b] p-6 sm:p-8 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)]"
                 >
-                  {pending ? "Submitting…" : "Submit"}
-                </button>
-              </form>
-            </motion.div>
+                  <button
+                    type="button"
+                    onClick={() => setEmailFor(null)}
+                    aria-label="Close"
+                    className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#E8DCC8] transition-colors hover:text-sky-300"
+                  >
+                    <X size={20} />
+                  </button>
+
+                  <h2 id="ifu-email-title" className="pr-8 text-lg sm:text-xl font-black uppercase text-[#E8DCC8]">
+                    {emailFor.title} IFU
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#E8DCC8]/85 !text-left">
+                    We will use your email address to comply with our legal obligation to inform you of any updates or corrective
+                    actions relating to any electronic instructions for use (&ldquo;e-IFU&rdquo;) you download. By not entering your
+                    email address, you are opting out of receiving updates or corrective actions.
+                  </p>
+
+                  <form onSubmit={onEmailSubmit} noValidate className="mt-5 space-y-4">
+                    <div>
+                      <label htmlFor="ifu-email" className={labelClass}>
+                        Email Address <span className="text-red-400">*</span>
+                      </label>
+                      <input
+                        ref={emailField}
+                        id="ifu-email"
+                        type="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        aria-invalid={!!emailError}
+                        aria-describedby={emailError ? "ifu-email-err" : undefined}
+                        placeholder="you@example.com"
+                        className={fieldClass}
+                      />
+                      {emailError && (
+                        <p id="ifu-email-err" role="alert" className="mt-1 text-xs text-red-300 !text-left">
+                          {emailError}
+                        </p>
+                      )}
+                    </div>
+
+                    <label className="flex items-center gap-3 text-sm text-[#E8DCC8]">
+                      <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="h-4 w-4 accent-sky-400" />
+                      Opt-in for notification
+                    </label>
+                    <label className="flex items-center gap-3 text-sm text-[#E8DCC8]">
+                      <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-sky-400" />
+                      Remember me
+                    </label>
+
+                    <div className="flex justify-end gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={onSkip}
+                        className="rounded-lg border border-[#E8DCC8]/30 px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#E8DCC8] transition-colors hover:border-sky-400"
+                      >
+                        Skip
+                      </button>
+                      <button
+                        type="submit"
+                        className="rounded-lg bg-gradient-to-r from-[#0052cc] via-[#0088ff] to-[#00d4ff] px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-95"
+                      >
+                        Submit
+                      </button>
+                    </div>
+                  </form>
+                </motion.div>
+              )
+            )}
           </motion.div>
         )}
       </AnimatePresence>
