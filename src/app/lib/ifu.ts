@@ -1,5 +1,5 @@
 /**
- * Instructions-for-use PDFs shown on /ifu (Resources → IFUs for Thermoforming Sheets).
+ * Instructions-for-use PDFs shown on /ifu (Resources → IFUs; grouped by IFU_CATEGORIES below).
  * To add or update a PDF: put it in public/ifu/, a first-page preview in public/ifu/thumbs/, and edit one line here.
  * Use a new file name for an updated PDF (e.g. -v4) so browsers don't keep showing the old one.
  */
@@ -19,6 +19,20 @@ export const IFU_DOCS: IfuDoc[] = [
   { slug: "taglus-tuff", title: "Taglus TUFF", desc: "Thinnest, ultra-comfortable retainer sheet", file: "/ifu/taglus-tuff-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-tuff-v3.webp", pages: 5 },
   { slug: "taglus-hard-and-soft", title: "Taglus Hard & Soft", desc: "Bilayer sheet: rigid outside, soft inside", file: "/ifu/taglus-hard-and-soft-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-hard-and-soft-v3.webp", pages: 6 },
   { slug: "taglus-smiles", title: "Taglus Smiles", desc: "Shaded sheets for pontics and interims", file: "/ifu/taglus-smiles-ifu-v3.pdf", thumb: "/ifu/thumbs/taglus-smiles-v3.webp", pages: 6 },
+];
+
+/** Version and issue date printed on every current PDF (Rev. No. 03, 26.11.2026). */
+export const IFU_VERSION = "Version 3";
+export const IFU_DATE = "26-11-2026";
+
+/**
+ * Device categories shown on /ifu. To add one later (e.g. 3D Printing Resins), add an entry here
+ * with its own list of PDFs; the page needs no other change.
+ */
+export type IfuCategory = { slug: string; title: string; desc: string; image: string; docs: IfuDoc[] };
+
+export const IFU_CATEGORIES: IfuCategory[] = [
+  { slug: "thermoforming-materials", title: "Thermoforming Materials", desc: "Aligner and retainer sheets. Instructions for Use for every Taglus thermoforming sheet.", image: "/premium box.png", docs: IFU_DOCS },
 ];
 
 /** "Choose One" options on the IFU entry form (client wording, Dec 2026). */

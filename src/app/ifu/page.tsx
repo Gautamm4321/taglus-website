@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Header from "../components/header";
 import Footer from "../components/Footer";
 import IfuLibrary from "../components/IfuLibrary";
-import { IFU_DOCS } from "../lib/ifu";
+import { IFU_CATEGORIES } from "../lib/ifu";
 
 export const metadata: Metadata = {
   title: "IFUs for Thermoforming Sheets",
@@ -32,7 +32,7 @@ export default function IfuPage() {
         </section>
 
         <section aria-label="IFU documents" data-no-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
-          <IfuLibrary docs={IFU_DOCS} />
+          <IfuLibrary categories={IFU_CATEGORIES} />
         </section>
       </main>
       <Footer />
